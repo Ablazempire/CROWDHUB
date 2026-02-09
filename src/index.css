@@ -5,6 +5,13 @@
 /* Custom Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap');
 
+@layer base {
+  body {
+    @apply bg-brand-ice text-brand-navy;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
 @layer utilities {
   .font-heading {
     font-family: 'Playfair Display', serif;
@@ -21,16 +28,16 @@
   }
 
   .custom-scrollbar::-webkit-scrollbar-track {
-    background: #112240;
+    background: #f1f5f9;
   }
 
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: #233554;
+    background: #cbd5e1;
     border-radius: 3px;
   }
 
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: #00C805;
+    background: #78BBFF;
   }
 
   /* Animations */
@@ -72,11 +79,11 @@
 
     0%,
     100% {
-      box-shadow: 0 0 5px rgba(0, 200, 5, 0.2);
+      box-shadow: 0 0 5px rgba(120, 187, 255, 0.2);
     }
 
     50% {
-      box-shadow: 0 0 20px rgba(0, 200, 5, 0.4);
+      box-shadow: 0 0 20px rgba(120, 187, 255, 0.4);
     }
   }
 
@@ -140,8 +147,8 @@
   }
 
   .glass-effect {
-    background: rgba(17, 34, 64, 0.7);
+    background: rgba(255, 255, 255, 0.7);
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(0, 200, 5, 0.1);
+    border: 1px solid rgba(120, 187, 255, 0.2);
   }
 }

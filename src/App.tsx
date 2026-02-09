@@ -61,7 +61,7 @@ const AudioPlayer = () => {
   };
 
   return (
-    <div className="fixed bottom-8 left-8 z-[150] flex items-center space-x-3 bg-[#112240]/80 backdrop-blur-md border border-[#00C805]/30 p-2 rounded-full shadow-2xl animate-in slide-in-from-left-10 duration-700">
+    <div className="fixed bottom-8 left-8 z-[150] flex items-center space-x-3 bg-white/80 backdrop-blur-md border border-brand-primary/30 p-2 rounded-full shadow-2xl animate-in slide-in-from-left-10 duration-700">
       <audio
         ref={audioRef}
         loop
@@ -70,20 +70,20 @@ const AudioPlayer = () => {
       />
       <button
         onClick={toggleAudio}
-        className="w-10 h-10 rounded-full bg-[#00C805] text-[#0A192F] flex items-center justify-center hover:scale-110 transition-transform shadow-lg shadow-[#00C805]/20 group"
+        className="w-10 h-10 rounded-full bg-brand-primary text-white flex items-center justify-center hover:scale-110 transition-transform shadow-lg shadow-brand-primary/20 group"
         title={isPlaying ? "Mute Ambience" : "Unmute Ambience"}
       >
         {!isPlaying ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5 animate-pulse" />}
       </button>
       <div className="pr-4 overflow-hidden">
-        <div className="text-[10px] font-mono text-[#00C805] uppercase tracking-widest font-bold whitespace-nowrap overflow-hidden">
+        <div className="text-[10px] font-mono text-brand-primary uppercase tracking-widest font-bold whitespace-nowrap overflow-hidden">
           {!isPlaying ? "Protocol: Muted" : "Ambience: Soft Corporate"}
         </div>
         <div className="flex space-x-1 mt-0.5">
           {[...Array(4)].map((_, i) => (
             <div
               key={i}
-              className={`h-1 w-3 rounded-full transition-all duration-300 ${isPlaying ? 'bg-[#00C805] animate-bounce' : 'bg-[#233554]'}`}
+              className={`h-1 w-3 rounded-full transition-all duration-300 ${isPlaying ? 'bg-brand-primary animate-bounce' : 'bg-slate-200'}`}
               style={{ animationDelay: `${i * 0.1}s` }}
             ></div>
           ))}
@@ -97,24 +97,24 @@ const HubLogo = ({ className = "h-8 w-8" }: { className?: string }) => (
   <svg viewBox="0 0 100 100" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
     <circle cx="50" cy="50" r="45" stroke="currentColor" strokeWidth="2" strokeDasharray="10 5" className="opacity-20 translate-z-0" />
     <path d="M50 15V85M15 50H85" stroke="currentColor" strokeWidth="1" className="opacity-10" />
-    <path d="M50 5L58 20H42L50 5Z" fill="#00C805" className="animate-pulse" />
-    <path d="M25 75L50 35L75 75" stroke="#00C805" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-    <circle cx="50" cy="35" r="4" fill="#00C805" className="animate-ping" />
+    <path d="M50 5L58 20H42L50 5Z" fill="#78BBFF" className="animate-pulse" />
+    <path d="M25 75L50 35L75 75" stroke="#78BBFF" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+    <circle cx="50" cy="35" r="4" fill="#78BBFF" className="animate-ping" />
     <path d="M35 55H65" stroke="white" strokeWidth="2" strokeLinecap="round" className="opacity-50" />
     <path d="M40 65H60" stroke="white" strokeWidth="2" strokeLinecap="round" className="opacity-30" />
   </svg>
 );
 
 const StepCard = ({ number, title, content, icon: Icon }: { number: string, title: string, content: string, icon: any }) => (
-  <div className="relative p-8 bg-[#112240] border-l-4 border-[#00C805] hover:bg-[#172a4d] transition-colors duration-300 group">
-    <div className="absolute top-4 right-4 text-[#00C805] opacity-20 font-mono text-6xl font-bold group-hover:opacity-10 transition-opacity">
+  <div className="relative p-8 bg-white border-l-4 border-brand-primary hover:bg-brand-ice transition-colors duration-300 group shadow-sm">
+    <div className="absolute top-4 right-4 text-brand-primary opacity-20 font-mono text-6xl font-bold group-hover:opacity-10 transition-opacity">
       {number}
     </div>
     <div className="flex items-center space-x-3 mb-4">
-      <Icon className="w-6 h-6 text-[#00C805]" />
-      <h3 className="text-xl font-bold text-[#E6E6E6]">{title}</h3>
+      <Icon className="w-6 h-6 text-brand-primary" />
+      <h3 className="text-xl font-bold text-brand-navy">{title}</h3>
     </div>
-    <p className="text-[#8892b0] leading-relaxed">{content}</p>
+    <p className="text-slate-600 leading-relaxed">{content}</p>
   </div>
 );
 
@@ -129,48 +129,48 @@ const SignUpForm = () => {
 
   if (submitted) {
     return (
-      <div className="bg-[#112240] border border-[#00C805]/30 p-6 rounded-lg animate-in fade-in zoom-in-95 w-full max-w-sm">
-        <div className="flex items-center space-x-2 text-[#00C805] mb-2">
+      <div className="bg-brand-ice border border-brand-primary/30 p-6 rounded-lg animate-in fade-in zoom-in-95 w-full max-w-sm">
+        <div className="flex items-center space-x-2 text-brand-primary mb-2">
           <Shield className="w-5 h-5" />
           <span className="font-bold uppercase tracking-wider text-xs font-mono">Verification Required</span>
         </div>
-        <p className="text-sm text-[#E6E6E6] mb-4 leading-relaxed">
-          A security link has been dispatched to <span className="text-[#00C805] font-mono">{email}</span>.
+        <p className="text-sm text-slate-600 mb-4 leading-relaxed font-medium">
+          A security link has been dispatched to <span className="text-brand-primary font-mono">{email}</span>.
           Please confirm your identity to unlock the full database.
         </p>
-        <div className="pt-4 border-t border-[#233554] text-xs text-[#8892b0]">
-          Direct Inquiry: <a href="mailto:ablazempire@gmail.com" className="text-[#00C805] hover:border-b border-[#00C805] font-bold">ablazempire@gmail.com</a>
+        <div className="pt-4 border-t border-slate-100 text-xs text-slate-400">
+          Direct Inquiry: <a href="mailto:ablazempire@gmail.com" className="text-brand-primary hover:border-b border-brand-primary font-bold">ablazempire@gmail.com</a>
         </div>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-[#112240] border border-[#233554] p-6 rounded-lg space-y-4 w-full max-w-sm shadow-xl">
+    <form onSubmit={handleSubmit} className="bg-white border border-slate-200 p-6 rounded-lg space-y-4 w-full max-w-sm shadow-xl">
       <div className="flex items-center justify-between mb-2">
-        <span className="text-[#00C805] font-mono text-xs uppercase tracking-widest">Database Access Protocol</span>
-        <Zap className="w-4 h-4 text-[#00C805] animate-pulse" />
+        <span className="text-brand-primary font-mono text-xs uppercase tracking-widest font-bold">Database Access Protocol</span>
+        <Zap className="w-4 h-4 text-brand-primary animate-pulse" />
       </div>
       <div className="space-y-4">
         <div className="relative group">
-          <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8892b0] group-focus-within:text-[#00C805] transition-colors" />
+          <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-brand-primary transition-colors" />
           <input
             type="email"
             required
             placeholder="Work Email Address"
-            className="w-full bg-[#0A192F] border border-[#233554] rounded px-10 py-3 text-sm text-white focus:outline-none focus:border-[#00C805] transition-all placeholder:text-[#4a5568]"
+            className="w-full bg-slate-50 border border-slate-200 rounded px-10 py-3 text-sm text-brand-navy focus:outline-none focus:border-brand-primary transition-all placeholder:text-slate-400"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
         </div>
-        <button className="w-full bg-[#00C805] text-[#0A192F] font-bold py-3 rounded text-sm hover:bg-[#00b004] transition-all transform active:scale-95 flex items-center justify-center space-x-2 shadow-lg shadow-[#00C805]/10">
+        <button className="w-full bg-brand-primary text-white font-bold py-3 rounded text-sm hover:bg-blue-400 transition-all transform active:scale-95 flex items-center justify-center space-x-2 shadow-lg shadow-brand-primary/10">
           <span>Request Access Credentials</span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>
-      <div className="flex justify-between items-center text-[10px] text-[#8892b0] pt-2">
+      <div className="flex justify-between items-center text-[10px] text-slate-500 pt-2">
         <span className="flex items-center"><Shield className="w-3 h-3 mr-1" /> 256-bit Encrypted</span>
-        <a href="mailto:ablazempire@gmail.com" className="hover:text-[#00C805] transition-colors flex items-center">
+        <a href="mailto:ablazempire@gmail.com" className="hover:text-brand-primary transition-colors flex items-center">
           <Mail className="w-2.5 h-2.5 mr-1" />
           Message Admin
         </a>
@@ -191,40 +191,40 @@ const InvestorListModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () =
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#0A192F]/80 backdrop-blur-lg animate-in fade-in duration-300">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-brand-navy/80 backdrop-blur-lg animate-in fade-in duration-300">
       <div className="absolute inset-0 cursor-pointer" onClick={onClose}></div>
-      <div className="relative bg-[#112240] border border-[#00C805]/30 rounded-xl w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-300 shadow-2xl">
-        <div className="p-6 border-b border-[#233554] flex justify-between items-center">
+      <div className="relative bg-white border border-brand-primary/30 rounded-xl w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-300 shadow-2xl">
+        <div className="p-6 border-b border-slate-100 flex justify-between items-center">
           <div className="flex items-center space-x-3">
-            <Mail className="w-5 h-5 text-[#00C805]" />
-            <h3 className="text-xl font-bold text-white uppercase tracking-tight">Verified Investor List</h3>
+            <Mail className="w-5 h-5 text-brand-primary" />
+            <h3 className="text-xl font-bold text-brand-navy uppercase tracking-tight">Verified Investor List</h3>
           </div>
-          <button onClick={onClose} className="text-[#8892b0] hover:text-white transition-colors">
+          <button onClick={onClose} className="text-slate-400 hover:text-brand-navy transition-colors">
             <X className="w-6 h-6" />
           </button>
         </div>
 
-        <div className="p-6 max-h-[400px] overflow-y-auto custom-scrollbar bg-[#0A192F]/50">
+        <div className="p-6 max-h-[400px] overflow-y-auto custom-scrollbar bg-brand-ice/50">
           <div className="grid grid-cols-1 gap-3">
             {investorEmails.map((email, idx) => (
-              <div key={idx} className="flex items-center justify-between p-3 bg-[#112240] border border-[#233554] rounded group hover:border-[#00C805]/50 transition-all">
-                <span className="font-mono text-sm text-[#E6E6E6]">{email}</span>
+              <div key={idx} className="flex items-center justify-between p-3 bg-white border border-slate-100 rounded group hover:border-brand-primary/50 transition-all">
+                <span className="font-mono text-sm text-brand-navy">{email}</span>
                 <div className="flex items-center space-x-1.5 opacity-50 group-hover:opacity-100 transition-opacity">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#00C805]"></span>
-                  <span className="text-[10px] font-bold text-[#00C805]">ACTIVE</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-brand-primary"></span>
+                  <span className="text-[10px] font-bold text-brand-primary">ACTIVE</span>
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="p-6 bg-[#0d1b33] border-t border-[#233554]">
-          <p className="text-xs text-[#8892b0] text-center italic mb-4">
+        <div className="p-6 bg-slate-50 border-t border-slate-100">
+          <p className="text-xs text-slate-500 text-center italic mb-4">
             Displaying 20 verified entries of 110,482 total records.
           </p>
           <button
             onClick={onClose}
-            className="w-full bg-[#00C805] text-[#0A192F] font-bold py-3 rounded hover:bg-[#00b004] transition-all"
+            className="w-full bg-brand-primary text-white font-bold py-3 rounded hover:bg-blue-400 transition-all"
           >
             Acknowledge & Close
           </button>
@@ -246,33 +246,33 @@ const PartnerApplicationModal = ({ isOpen, onClose }: { isOpen: boolean, onClose
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#0A192F]/80 backdrop-blur-lg animate-in fade-in duration-300">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-brand-navy/80 backdrop-blur-lg animate-in fade-in duration-300">
       <div className="absolute inset-0 cursor-pointer" onClick={onClose}></div>
-      <div className="relative bg-[#112240] border border-[#00C805]/30 rounded-xl w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-300 shadow-2xl">
-        <div className="p-6 border-b border-[#233554] flex justify-between items-center">
+      <div className="relative bg-white border border-brand-primary/30 rounded-xl w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-300 shadow-2xl">
+        <div className="p-6 border-b border-slate-100 flex justify-between items-center">
           <div className="flex items-center space-x-3">
-            <Users className="w-5 h-5 text-[#00C805]" />
-            <h3 className="text-xl font-bold text-white uppercase tracking-tight">Partner Application</h3>
+            <Users className="w-5 h-5 text-brand-primary" />
+            <h3 className="text-xl font-bold text-brand-navy uppercase tracking-tight">Partner Application</h3>
           </div>
-          <button onClick={onClose} className="text-[#8892b0] hover:text-white transition-colors">
+          <button onClick={onClose} className="text-slate-400 hover:text-brand-navy transition-colors">
             <X className="w-6 h-6" />
           </button>
         </div>
 
-        <div className="p-6 bg-[#0A192F]/50">
+        <div className="p-6 bg-brand-ice/30">
           {submitted ? (
             <div className="text-center py-8 space-y-4 animate-in fade-in zoom-in-95">
-              <div className="w-16 h-16 bg-[#00C805]/10 rounded-full flex items-center justify-center mx-auto mb-4 border border-[#00C805]/30">
-                <CheckCircle className="w-8 h-8 text-[#00C805]" />
+              <div className="w-16 h-16 bg-brand-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 border border-brand-primary/30">
+                <CheckCircle className="w-8 h-8 text-brand-primary" />
               </div>
-              <h4 className="text-2xl font-heading font-bold text-white">Congratulations!</h4>
-              <p className="text-[#8892b0] text-sm leading-relaxed">
-                Your application has been received. Our team will review your project and reach out to <span className="text-[#00C805] font-mono">{email}</span> within 24 hours.
+              <h4 className="text-2xl font-heading font-bold text-brand-navy">Congratulations!</h4>
+              <p className="text-slate-600 text-sm leading-relaxed">
+                Your application has been received. Our team will review your project and reach out to <span className="text-brand-primary font-mono font-bold">{email}</span> within 24 hours.
               </p>
               <div className="pt-6">
                 <button
                   onClick={onClose}
-                  className="w-full bg-[#00C805] text-[#0A192F] font-bold py-3 rounded hover:bg-[#00b004] transition-all"
+                  className="w-full bg-brand-primary text-white font-bold py-3 rounded hover:bg-blue-400 transition-all shadow-lg shadow-brand-primary/20"
                 >
                   Return to Dashboard
                 </button>
@@ -280,38 +280,38 @@ const PartnerApplicationModal = ({ isOpen, onClose }: { isOpen: boolean, onClose
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
-              <p className="text-sm text-[#8892b0] mb-6">
+              <p className="text-sm text-slate-500 mb-6 font-medium">
                 Join our elite network of innovators. Apply now to activate the performance-guaranteed ecosystem for your campaign.
               </p>
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-mono text-[#00C805] uppercase tracking-widest mb-2">Project Phase</label>
-                  <select className="w-full bg-[#0A192F] border border-[#233554] rounded px-4 py-3 text-sm text-white focus:outline-none focus:border-[#00C805] transition-all">
+                  <label className="block text-[10px] font-mono text-brand-primary uppercase tracking-widest mb-2 font-bold">Project Phase</label>
+                  <select className="w-full bg-white border border-slate-200 rounded px-4 py-3 text-sm text-brand-navy focus:outline-none focus:border-brand-primary transition-all">
                     <option>Pre-Launch (0-30 days)</option>
                     <option>Active Campaign</option>
                     <option>Scale-Up Phase</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-mono text-[#00C805] uppercase tracking-widest mb-2">Work Email</label>
+                  <label className="block text-[10px] font-mono text-brand-primary uppercase tracking-widest mb-2 font-bold">Work Email</label>
                   <input
                     type="email"
                     required
                     placeholder="name@company.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full bg-[#0A192F] border border-[#233554] rounded px-4 py-3 text-sm text-white focus:outline-none focus:border-[#00C805] transition-all"
+                    className="w-full bg-white border border-slate-200 rounded px-4 py-3 text-sm text-brand-navy focus:outline-none focus:border-brand-primary transition-all"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="w-full bg-[#00C805] text-[#0A192F] font-bold py-4 rounded text-sm hover:bg-[#00b004] transition-all transform active:scale-95 shadow-lg shadow-[#00C805]/10 mt-6"
+                  className="w-full bg-brand-primary text-white font-bold py-4 rounded text-sm hover:bg-blue-400 transition-all transform active:scale-95 shadow-lg shadow-brand-primary/20 mt-6"
                 >
                   Submit Partnership Request
                 </button>
               </div>
               <div className="text-center pt-4">
-                <a href="mailto:ablazempire@gmail.com" className="text-[10px] text-[#8892b0] hover:text-[#00C805] transition-colors flex items-center justify-center">
+                <a href="mailto:ablazempire@gmail.com" className="text-[10px] text-slate-400 hover:text-brand-primary transition-colors flex items-center justify-center">
                   <Mail className="w-3 h-3 mr-1" />
                   Direct to ablazempire@gmail.com
                 </a>
@@ -336,33 +336,33 @@ const PortfolioNewsletterModal = ({ isOpen, onClose }: { isOpen: boolean, onClos
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#0A192F]/80 backdrop-blur-lg animate-in fade-in duration-300">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-brand-navy/80 backdrop-blur-lg animate-in fade-in duration-300">
       <div className="absolute inset-0 cursor-pointer" onClick={onClose}></div>
-      <div className="relative bg-[#112240] border border-[#00C805]/30 rounded-xl w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-300 shadow-2xl">
-        <div className="p-6 border-b border-[#233554] flex justify-between items-center bg-[#0d1b33]">
+      <div className="relative bg-white border border-brand-primary/30 rounded-xl w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-300 shadow-2xl">
+        <div className="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50">
           <div className="flex items-center space-x-3">
-            <TrendingUp className="w-5 h-5 text-[#00C805]" />
-            <h3 className="text-xl font-bold text-white uppercase tracking-tight">Investor Newsletter</h3>
+            <TrendingUp className="w-5 h-5 text-brand-primary" />
+            <h3 className="text-xl font-bold text-brand-navy uppercase tracking-tight">Investor Newsletter</h3>
           </div>
-          <button onClick={onClose} className="text-[#8892b0] hover:text-white transition-colors">
+          <button onClick={onClose} className="text-slate-400 hover:text-brand-navy transition-colors">
             <X className="w-6 h-6" />
           </button>
         </div>
 
-        <div className="p-8 bg-[#0A192F]/50">
+        <div className="p-8 bg-white">
           {submitted ? (
             <div className="text-center py-6 space-y-4 animate-in fade-in zoom-in-95">
-              <div className="w-16 h-16 bg-[#00C805]/10 rounded-full flex items-center justify-center mx-auto mb-4 border border-[#00C805]/30">
-                <Shield className="w-8 h-8 text-[#00C805]" />
+              <div className="w-16 h-16 bg-brand-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 border border-brand-primary/30">
+                <Shield className="w-8 h-8 text-brand-primary" />
               </div>
-              <h4 className="text-2xl font-heading font-bold text-white">Welcome to the Inner Circle</h4>
-              <p className="text-[#8892b0] text-sm leading-relaxed">
-                You've successfully subscribed. Exclusive early-access opportunities and sector-specific deal flow will now be delivered to <span className="text-[#00C805] font-mono">{email}</span>.
+              <h4 className="text-2xl font-heading font-bold text-brand-navy">Welcome to the Inner Circle</h4>
+              <p className="text-slate-600 text-sm leading-relaxed">
+                You've successfully subscribed. Exclusive early-access opportunities and sector-specific deal flow will now be delivered to <span className="text-brand-primary font-mono font-bold">{email}</span>.
               </p>
               <div className="pt-6">
                 <button
                   onClick={onClose}
-                  className="w-full bg-[#00C805] text-[#0A192F] font-bold py-3 rounded hover:bg-[#00b004] transition-all"
+                  className="w-full bg-brand-primary text-white font-bold py-3 rounded hover:bg-blue-400 transition-all shadow-lg shadow-brand-primary/20"
                 >
                   Close & Continue
                 </button>
@@ -371,51 +371,51 @@ const PortfolioNewsletterModal = ({ isOpen, onClose }: { isOpen: boolean, onClos
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="space-y-2">
-                <h4 className="text-white font-bold text-lg">Access Elite Deal Flow</h4>
-                <p className="text-sm text-[#8892b0] leading-relaxed">
+                <h4 className="text-brand-navy font-bold text-lg">Access Elite Deal Flow</h4>
+                <p className="text-sm text-slate-500 leading-relaxed">
                   Join 110,482+ verified investors receiving weekly deep-dives into high-potential crowdfunding campaigns before they go viral.
                 </p>
               </div>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-xs font-mono text-[#00C805] uppercase tracking-widest mb-2">Investment Interest</label>
+                  <label className="block text-[10px] font-mono text-brand-primary uppercase tracking-widest mb-2 font-bold">Investment Interest</label>
                   <div className="grid grid-cols-2 gap-2">
                     {['Consumer Tech', 'Health & Wellness', 'Green Energy', 'FinTech'].map((sector) => (
-                      <div key={sector} className="flex items-center space-x-2 bg-[#112240] border border-[#233554] p-2 rounded cursor-pointer hover:border-[#00C805]/50 transition-colors">
-                        <input type="checkbox" className="accent-[#00C805]" />
-                        <span className="text-[10px] text-[#E6E6E6]">{sector}</span>
+                      <div key={sector} className="flex items-center space-x-2 bg-slate-50 border border-slate-200 p-2 rounded cursor-pointer hover:border-brand-primary/50 transition-colors">
+                        <input type="checkbox" className="accent-brand-primary" />
+                        <span className="text-[10px] text-brand-navy font-medium">{sector}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono text-[#00C805] uppercase tracking-widest mb-2">Preferred Email</label>
+                  <label className="block text-[10px] font-mono text-brand-primary uppercase tracking-widest mb-2 font-bold">Preferred Email</label>
                   <div className="relative group">
-                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8892b0] group-focus-within:text-[#00C805] transition-colors" />
+                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-brand-primary transition-colors" />
                     <input
                       type="email"
                       required
                       placeholder="investor@private-equity.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full bg-[#0A192F] border border-[#233554] rounded pl-10 pr-4 py-3 text-sm text-white focus:outline-none focus:border-[#00C805] transition-all"
+                      className="w-full bg-slate-50 border border-slate-200 rounded pl-10 pr-4 py-3 text-sm text-brand-navy focus:outline-none focus:border-brand-primary transition-all"
                     />
                   </div>
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full bg-[#00C805] text-[#0A192F] font-bold py-4 rounded text-sm hover:bg-[#00b004] transition-all transform active:scale-95 shadow-lg shadow-[#00C805]/10"
+                  className="w-full bg-brand-primary text-white font-bold py-4 rounded text-sm hover:bg-blue-400 transition-all transform active:scale-95 shadow-lg shadow-brand-primary/20"
                 >
                   Activate Secure Subscription
                 </button>
               </div>
 
-              <p className="text-[10px] text-[#8892b0] text-center italic">
+              <p className="text-[10px] text-slate-400 text-center italic">
                 By subscribing, you agree to receive private deal flow alerts. <br />
-                Direct Inquiry: <a href="mailto:ablazempire@gmail.com" className="text-[#00C805] font-bold">ablazempire@gmail.com</a>
+                Direct Inquiry: <a href="mailto:ablazempire@gmail.com" className="text-brand-primary font-bold hover:underline">ablazempire@gmail.com</a>
               </p>
             </form>
           )}
@@ -486,50 +486,50 @@ const EscrowDetailsModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#0A192F]/80 backdrop-blur-lg animate-in fade-in duration-300">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-brand-navy/80 backdrop-blur-lg animate-in fade-in duration-300">
       <div className="absolute inset-0 cursor-pointer" onClick={onClose}></div>
-      <div className="relative bg-[#112240] border border-[#00C805]/30 rounded-xl w-full max-w-2xl overflow-hidden animate-in zoom-in-95 duration-300 shadow-2xl flex flex-col max-h-[90vh]">
-        <div className="p-6 border-b border-[#233554] flex justify-between items-center bg-[#0d1b33]">
+      <div className="relative bg-white border border-brand-primary/30 rounded-xl w-full max-w-2xl overflow-hidden animate-in zoom-in-95 duration-300 shadow-2xl flex flex-col max-h-[90vh]">
+        <div className="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50">
           <div className="flex items-center space-x-3">
-            <Lock className="w-5 h-5 text-[#00C805]" />
-            <h3 className="text-xl font-bold text-white uppercase tracking-tight">Escrow Protocols</h3>
+            <Lock className="w-5 h-5 text-brand-primary" />
+            <h3 className="text-xl font-bold text-brand-navy uppercase tracking-tight">Escrow Protocols</h3>
           </div>
-          <button onClick={onClose} className="text-[#8892b0] hover:text-white transition-colors">
+          <button onClick={onClose} className="text-slate-400 hover:text-brand-navy transition-colors">
             <X className="w-6 h-6" />
           </button>
         </div>
 
-        <div className="p-8 overflow-y-auto custom-scrollbar bg-[#0A192F]/50 text-[#8892b0] space-y-6 text-sm leading-relaxed">
+        <div className="p-8 overflow-y-auto custom-scrollbar bg-brand-ice/20 text-slate-600 space-y-6 text-sm leading-relaxed">
           <section>
-            <h4 className="text-white font-bold mb-2 uppercase tracking-wide text-xs">1. Tier-1 Financial Custody</h4>
+            <h4 className="text-brand-navy font-bold mb-2 uppercase tracking-wide text-xs">1. Tier-1 Financial Custody</h4>
             <p>All project funds and marketing capital are held in AAA-rated institutional custody accounts. These funds are structurally isolated from Crowdfunding Hub's operational capital, ensuring maximum security and liquidity.</p>
           </section>
 
           <section>
-            <h4 className="text-white font-bold mb-2 uppercase tracking-wide text-xs">2. Automated Disbursement Logic</h4>
+            <h4 className="text-brand-navy font-bold mb-2 uppercase tracking-wide text-xs">2. Automated Disbursement Logic</h4>
             <p>Capital release is governed by predefined performance benchmarks. Our smart-contract layer ensures that funds are only disbursed when campaign KPIs are verified by independent third-party auditors.</p>
           </section>
 
           <section>
-            <h4 className="text-white font-bold mb-2 uppercase tracking-wide text-xs">3. The 101% Guarantee Fulfillment</h4>
+            <h4 className="text-brand-navy font-bold mb-2 uppercase tracking-wide text-xs">3. The 101% Guarantee Fulfillment</h4>
             <p>In the event that performance targets are not met, the escrow system is programmed to automatically initialize the 100% refund protocol, plus the additional 1% Inconvenience Pledge, directly to the partner's account.</p>
           </section>
 
           <section>
-            <h4 className="text-white font-bold mb-2 uppercase tracking-wide text-xs">4. Multi-Signature Verification</h4>
+            <h4 className="text-brand-navy font-bold mb-2 uppercase tracking-wide text-xs">4. Multi-Signature Verification</h4>
             <p>No capital movement can occur without a Triple-Key authorization. This requires cryptographic clearance from the Project Lead, the internal Hub Compliance Auditor, and the designated Third-Party Escrow Officer.</p>
           </section>
 
           <section>
-            <h4 className="text-white font-bold mb-2 uppercase tracking-wide text-xs">5. Compliance & Transparency</h4>
-            <p>Real-time ledger access is provided to all active partners, offering total transparency into fund status and disbursement history. For specific inquiries, contact <a href="mailto:ablazempire@gmail.com" className="text-[#00C805] font-bold">ablazempire@gmail.com</a>.</p>
+            <h4 className="text-brand-navy font-bold mb-2 uppercase tracking-wide text-xs">5. Compliance & Transparency</h4>
+            <p>Real-time ledger access is provided to all active partners, offering total transparency into fund status and disbursement history. For specific inquiries, contact <a href="mailto:ablazempire@gmail.com" className="text-brand-primary font-bold hover:underline">ablazempire@gmail.com</a>.</p>
           </section>
         </div>
 
-        <div className="p-6 bg-[#0d1b33] border-t border-[#233554]">
+        <div className="p-6 bg-slate-50 border-t border-slate-100">
           <button
             onClick={onClose}
-            className="w-full bg-[#00C805] text-[#0A192F] font-bold py-3 rounded hover:bg-[#00b004] transition-all"
+            className="w-full bg-brand-primary text-white font-bold py-3 rounded hover:bg-blue-400 transition-all shadow-lg shadow-brand-primary/10"
           >
             Acknowledge Protocols
           </button>
@@ -553,56 +553,56 @@ const GuaranteeTermsModal = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#0A192F]/80 backdrop-blur-lg animate-in fade-in duration-300">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-brand-navy/80 backdrop-blur-lg animate-in fade-in duration-300">
       <div className="absolute inset-0 cursor-pointer" onClick={onClose}></div>
-      <div className="relative bg-[#112240] border border-[#00C805]/30 rounded-xl w-full max-w-2xl overflow-hidden animate-in zoom-in-95 duration-300 shadow-2xl flex flex-col max-h-[90vh]">
-        <div className="p-6 border-b border-[#233554] flex justify-between items-center bg-[#0d1b33]">
+      <div className="relative bg-white border border-brand-primary/30 rounded-xl w-full max-w-2xl overflow-hidden animate-in zoom-in-95 duration-300 shadow-2xl flex flex-col max-h-[90vh]">
+        <div className="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50">
           <div className="flex items-center space-x-3">
-            <Shield className="w-5 h-5 text-[#00C805]" />
-            <h3 className="text-xl font-bold text-white uppercase tracking-tight">101% Guarantee Terms</h3>
+            <Shield className="w-5 h-5 text-brand-primary" />
+            <h3 className="text-xl font-bold text-brand-navy uppercase tracking-tight">101% Guarantee Terms</h3>
           </div>
-          <button onClick={onClose} className="text-[#8892b0] hover:text-white transition-colors">
+          <button onClick={onClose} className="text-slate-400 hover:text-brand-navy transition-colors">
             <X className="w-6 h-6" />
           </button>
         </div>
 
-        <div className="p-8 overflow-y-auto custom-scrollbar bg-[#0A192F]/50 text-[#8892b0] space-y-6 text-sm leading-relaxed">
+        <div className="p-8 overflow-y-auto custom-scrollbar bg-white text-slate-600 space-y-6 text-sm leading-relaxed">
           <section>
-            <h4 className="text-white font-bold mb-2 uppercase tracking-wide text-xs">1. The Performance Pledge</h4>
+            <h4 className="text-brand-navy font-bold mb-2 uppercase tracking-wide text-xs">1. The Performance Pledge</h4>
             <p>Crowdfunding Hub guarantees that every qualified campaign will achieve its predefined Key Performance Indicators (KPIs) within the first 30 days of activation. If these benchmarks are missed, the Guarantee Protocol is triggered.</p>
           </section>
 
           <section>
-            <h4 className="text-white font-bold mb-2 uppercase tracking-wide text-xs">2. 100% Fee Reversal</h4>
+            <h4 className="text-brand-navy font-bold mb-2 uppercase tracking-wide text-xs">2. 100% Fee Reversal</h4>
             <p>In the event of a performance failure, Crowdfunding Hub will issue a full 100% refund of all management and activation fees paid to date. This refund is processed within 5 business days via our automated escrow system.</p>
           </section>
 
           <section>
-            <h4 className="text-white font-bold mb-2 uppercase tracking-wide text-xs">3. The 1% "Inconvenience Bonus"</h4>
+            <h4 className="text-brand-navy font-bold mb-2 uppercase tracking-wide text-xs">3. The 1% "Inconvenience Bonus"</h4>
             <p>We believe in skin in the game. Beyond the 100% refund, we pledge an additional 1% of your total campaign funding goal as a direct penalty payment from our own capital reserves. This is our "Certainty Tax."</p>
           </section>
 
           <section>
-            <h4 className="text-white font-bold mb-2 uppercase tracking-wide text-xs">4. Qualification Criteria</h4>
+            <h4 className="text-brand-navy font-bold mb-2 uppercase tracking-wide text-xs">4. Qualification Criteria</h4>
             <p>To maintain the integrity of this guarantee, projects must pass our "Partnership Protocol" (Steps 1-3). This includes maintaining a minimum 4.2x ROAS potential and providing 4K visual assets as required by our algorithmic deployment. </p>
           </section>
 
           <section>
-            <h4 className="text-white font-bold mb-2 uppercase tracking-wide text-xs">5. Dispute Resolution</h4>
+            <h4 className="text-brand-navy font-bold mb-2 uppercase tracking-wide text-xs">5. Dispute Resolution</h4>
             <p>Performance data is verified by independent, real-time analytics from Kickstarter, Indiegogo, and our proprietary tracking layer. All data is final and transparent, visible via your Partner Dashboard. </p>
           </section>
         </div>
 
-        <div className="p-6 bg-[#0d1b33] border-t border-[#233554] space-y-4">
+        <div className="p-6 bg-slate-50 border-t border-slate-100 space-y-4">
           {guaranteeStatus === 'applied' ? (
-            <div className="flex items-center justify-center space-x-3 text-[#00C805] bg-[#00C805]/10 p-3 rounded border border-[#00C805]/30 animate-in fade-in zoom-in-95">
+            <div className="flex items-center justify-center space-x-3 text-brand-primary bg-brand-primary/10 p-3 rounded border border-brand-primary/30 animate-in fade-in zoom-in-95">
               <CheckCircle className="w-5 h-5 flex-shrink-0" />
               <span className="text-xs font-bold uppercase tracking-widest font-mono">Automatic Refund Protocol Active</span>
             </div>
           ) : (
             <button
               onClick={onActivate}
-              className="w-full bg-[#00C805] text-[#0A192F] font-bold py-4 rounded text-sm hover:bg-[#00b004] transition-all transform active:scale-95 shadow-lg shadow-[#00C805]/20 flex items-center justify-center space-x-2"
+              className="w-full bg-brand-primary text-white font-bold py-4 rounded text-sm hover:bg-blue-400 transition-all transform active:scale-95 shadow-lg shadow-brand-primary/20 flex items-center justify-center space-x-2"
             >
               <span>Activate Automatic 101% Refund</span>
               <Shield className="w-4 h-4" />
@@ -610,7 +610,7 @@ const GuaranteeTermsModal = ({
           )}
           <button
             onClick={onClose}
-            className="w-full text-[#8892b0] text-[10px] font-bold uppercase tracking-widest hover:text-white transition-colors"
+            className="w-full text-slate-400 text-[10px] font-bold uppercase tracking-widest hover:text-brand-navy transition-colors"
           >
             Close Document
           </button>
@@ -644,13 +644,13 @@ const QualificationSurveyModal = ({ isOpen, onClose }: { isOpen: boolean, onClos
       case 1:
         return (
           <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4">
-            <h4 className="text-white font-bold text-lg">Has your project launched before?</h4>
+            <h4 className="text-brand-navy font-bold text-lg">Has your project launched before?</h4>
             <div className="grid grid-cols-1 gap-3">
               {['First time launch', 'Previously launched on Kickstarter/Indiegogo', 'Established brand moving to crowdfunding'].map((opt) => (
                 <button
                   key={opt}
                   onClick={() => { setFormData({ ...formData, raisedBefore: opt }); handleNext(); }}
-                  className="w-full text-left p-4 bg-[#0A192F] border border-[#233554] rounded hover:border-[#00C805] transition-all text-sm text-[#E6E6E6]"
+                  className="w-full text-left p-4 bg-slate-50 border border-slate-200 rounded hover:border-brand-primary transition-all text-sm text-brand-navy font-medium"
                 >
                   {opt}
                 </button>
@@ -694,14 +694,14 @@ const QualificationSurveyModal = ({ isOpen, onClose }: { isOpen: boolean, onClos
         );
       case 4:
         return (
-          <div className="space-y-4 animate-in fade-in slide-in-from-right-4 text-white">
-            <h4 className="font-bold text-lg">Primary Industry</h4>
+          <div className="space-y-4 animate-in fade-in slide-in-from-right-4">
+            <h4 className="font-bold text-lg text-brand-navy">Primary Industry</h4>
             <div className="grid grid-cols-2 gap-3">
               {['Consumer Tech', 'Fashion & Apparel', 'Health & Fitness', 'Home Innovation', 'Games', 'Other'].map((opt) => (
                 <button
                   key={opt}
                   onClick={() => { setFormData({ ...formData, industry: opt }); handleNext(); }}
-                  className="w-full text-left p-4 bg-[#0A192F] border border-[#233554] rounded hover:border-[#00C805] transition-all text-sm text-[#E6E6E6]"
+                  className="w-full text-left p-4 bg-slate-50 border border-slate-200 rounded hover:border-brand-primary transition-all text-sm text-brand-navy font-medium"
                 >
                   {opt}
                 </button>
@@ -714,33 +714,33 @@ const QualificationSurveyModal = ({ isOpen, onClose }: { isOpen: boolean, onClos
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#0A192F]/80 backdrop-blur-lg animate-in fade-in duration-300">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-brand-navy/80 backdrop-blur-lg animate-in fade-in duration-300">
       <div className="absolute inset-0 cursor-pointer" onClick={onClose}></div>
-      <div className="relative bg-[#112240] border border-[#00C805]/30 rounded-xl w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-300 shadow-2xl flex flex-col">
-        <div className="p-6 border-b border-[#233554] flex justify-between items-center bg-[#0d1b33]">
+      <div className="relative bg-white border border-brand-primary/30 rounded-xl w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-300 shadow-2xl flex flex-col">
+        <div className="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50">
           <div className="flex items-center space-x-3">
-            <Zap className="w-5 h-5 text-[#00C805]" />
-            <h3 className="text-xl font-bold text-white uppercase tracking-tight">Qualification Survey</h3>
+            <Zap className="w-5 h-5 text-brand-primary" />
+            <h3 className="text-xl font-bold text-brand-navy uppercase tracking-tight">Qualification Survey</h3>
           </div>
-          <button onClick={onClose} className="text-[#8892b0] hover:text-white transition-colors">
+          <button onClick={onClose} className="text-slate-400 hover:text-brand-navy transition-colors">
             <X className="w-6 h-6" />
           </button>
         </div>
 
-        <div className="p-8 bg-[#0A192F]/50 min-h-[420px] flex flex-col justify-center">
+        <div className="p-8 bg-white min-h-[420px] flex flex-col justify-center">
           {submitted ? (
             <div className="text-center space-y-4 animate-in zoom-in-95">
-              <div className="w-16 h-16 bg-[#00C805]/10 rounded-full flex items-center justify-center mx-auto mb-4 border border-[#00C805]/30">
-                <CheckCircle className="w-8 h-8 text-[#00C805]" />
+              <div className="w-16 h-16 bg-brand-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 border border-brand-primary/30">
+                <CheckCircle className="w-8 h-8 text-brand-primary" />
               </div>
-              <h4 className="text-2xl font-bold text-white uppercase tracking-tight">Assessment Complete</h4>
-              <p className="text-[#8892b0] text-sm leading-relaxed">
-                Your profile indicates a <span className="text-[#00C805] font-bold">High Potential</span> match for the 101% Guarantee Protocol.
+              <h4 className="text-2xl font-bold text-brand-navy uppercase tracking-tight">Assessment Complete</h4>
+              <p className="text-slate-500 text-sm leading-relaxed">
+                Your profile indicates a <span className="text-brand-primary font-bold">High Potential</span> match for the 101% Guarantee Protocol.
                 Our strategy lead will review your data and contact you within 6 hours.
               </p>
               <button
                 onClick={onClose}
-                className="w-full bg-[#00C805] text-[#0A192F] font-bold py-4 rounded mt-6 hover:bg-[#00b004] transition-all uppercase tracking-widest text-xs"
+                className="w-full bg-brand-primary text-white font-bold py-4 rounded mt-6 hover:bg-blue-400 transition-all uppercase tracking-widest text-xs shadow-lg shadow-brand-primary/20"
               >
                 Return to Dashboard
               </button>
@@ -748,10 +748,10 @@ const QualificationSurveyModal = ({ isOpen, onClose }: { isOpen: boolean, onClos
           ) : (
             <div className="space-y-8">
               <div className="flex justify-between items-center">
-                <span className="text-[10px] font-mono text-[#00C805] uppercase tracking-widest font-bold">Protocol Assessment: Part {step}/{totalSteps}</span>
+                <span className="text-[10px] font-mono text-brand-primary uppercase tracking-widest font-bold">Protocol Assessment: Part {step}/{totalSteps}</span>
                 <div className="flex space-x-1.5">
                   {[...Array(totalSteps)].map((_, i) => (
-                    <div key={i} className={`h-1 w-6 rounded-full transition-all duration-500 ${i + 1 <= step ? 'bg-[#00C805] shadow-[0_0_8px_rgba(0,200,5,0.5)]' : 'bg-[#233554]'}`}></div>
+                    <div key={i} className={`h-1 w-6 rounded-full transition-all duration-500 ${i + 1 <= step ? 'bg-brand-primary shadow-[0_0_8px_rgba(120,187,255,0.5)]' : 'bg-slate-100'}`}></div>
                   ))}
                 </div>
               </div>
@@ -767,18 +767,18 @@ const QualificationSurveyModal = ({ isOpen, onClose }: { isOpen: boolean, onClos
 const FAQItem = ({ question, answer }: { question: string, answer: string }) => {
   const [isOpen, setIsOpen] = useState(false);
   return (
-    <div className="border-b border-[#233554] bg-[#112240]/30 overflow-hidden transition-all duration-300">
+    <div className="border-b border-slate-100 bg-white/50 overflow-hidden transition-all duration-300">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full py-6 px-6 flex items-center justify-between text-left hover:bg-[#112240]/50 transition-colors"
+        className="w-full py-6 px-6 flex items-center justify-between text-left hover:bg-slate-50 transition-colors"
       >
-        <span className="text-white font-bold text-lg pr-8">{question}</span>
-        <div className={`flex-shrink-0 w-8 h-8 rounded-full border border-[#00C805]/30 flex items-center justify-center transition-transform duration-500 ${isOpen ? 'rotate-45' : ''}`}>
-          <Zap className={`w-4 h-4 text-[#00C805] ${isOpen ? 'fill-[#00C805]' : ''}`} />
+        <span className="text-brand-navy font-bold text-lg pr-8">{question}</span>
+        <div className={`flex-shrink-0 w-8 h-8 rounded-full border border-brand-primary/30 flex items-center justify-center transition-transform duration-500 ${isOpen ? 'rotate-45' : ''}`}>
+          <Zap className={`w-4 h-4 text-brand-primary ${isOpen ? 'fill-brand-primary' : ''}`} />
         </div>
       </button>
       <div className={`overflow-hidden transition-all duration-500 ease-in-out ${isOpen ? 'max-h-[300px] py-6 px-6 opacity-100' : 'max-h-0 opacity-0'}`}>
-        <p className="text-[#8892b0] leading-relaxed text-sm border-l-2 border-[#00C805]/20 pl-4">
+        <p className="text-slate-500 leading-relaxed text-sm border-l-2 border-brand-primary/20 pl-4 font-medium">
           {answer}
         </p>
       </div>
@@ -803,32 +803,32 @@ const SubmitReviewModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () =
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#0A192F]/80 backdrop-blur-lg animate-in fade-in duration-300">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-brand-navy/80 backdrop-blur-lg animate-in fade-in duration-300">
       <div className="absolute inset-0 cursor-pointer" onClick={onClose}></div>
-      <div className="relative bg-[#112240] border border-[#00C805]/30 rounded-xl w-full max-w-lg overflow-hidden animate-in zoom-in-95 duration-300 shadow-2xl flex flex-col">
-        <div className="p-6 border-b border-[#233554] flex justify-between items-center bg-[#0d1b33]">
+      <div className="relative bg-white border border-brand-primary/30 rounded-xl w-full max-lg overflow-hidden animate-in zoom-in-95 duration-300 shadow-2xl flex flex-col">
+        <div className="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50">
           <div className="flex items-center space-x-3">
-            <Zap className="w-5 h-5 text-[#00C805]" />
-            <h3 className="text-xl font-bold text-white uppercase tracking-tight">Submit Protocol Review</h3>
+            <Zap className="w-5 h-5 text-brand-primary" />
+            <h3 className="text-xl font-bold text-brand-navy uppercase tracking-tight">Submit Protocol Review</h3>
           </div>
-          <button onClick={onClose} className="text-[#8892b0] hover:text-white transition-colors">
+          <button onClick={onClose} className="text-slate-400 hover:text-brand-navy transition-colors">
             <X className="w-6 h-6" />
           </button>
         </div>
 
-        <div className="p-8 bg-[#0A192F]/50">
+        <div className="p-8 bg-white">
           {submitted ? (
             <div className="text-center py-8 space-y-4 animate-in zoom-in-95">
-              <div className="w-16 h-16 bg-[#00C805]/10 rounded-full flex items-center justify-center mx-auto mb-4 border border-[#00C805]/30">
-                <CheckCircle className="w-8 h-8 text-[#00C805]" />
+              <div className="w-16 h-16 bg-brand-primary/10 rounded-full flex items-center justify-center mx-auto mb-4 border border-brand-primary/30">
+                <CheckCircle className="w-8 h-8 text-brand-primary" />
               </div>
-              <h4 className="text-2xl font-bold text-white uppercase tracking-tight">Review Transmitted</h4>
-              <p className="text-[#8892b0] text-sm leading-relaxed">
+              <h4 className="text-2xl font-bold text-brand-navy uppercase tracking-tight">Review Transmitted</h4>
+              <p className="text-slate-500 text-sm leading-relaxed">
                 Thank you for contributing to the transparency layer. Your review has been sent for verification and will be visible to the community shortly.
               </p>
               <button
                 onClick={onClose}
-                className="w-full bg-[#00C805] text-[#0A192F] font-bold py-4 rounded mt-6 hover:bg-[#00b004] transition-all uppercase tracking-widest text-xs"
+                className="w-full bg-brand-primary text-white font-bold py-4 rounded mt-6 hover:bg-blue-400 transition-all uppercase tracking-widest text-xs shadow-lg shadow-brand-primary/20"
               >
                 Return to Dashboard
               </button>
@@ -838,20 +838,20 @@ const SubmitReviewModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () =
               <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-mono text-[#00C805] uppercase tracking-widest mb-2">Full Name</label>
+                    <label className="block text-[10px] font-mono text-brand-primary uppercase tracking-widest mb-2 font-bold">Full Name</label>
                     <input
                       required
                       type="text"
-                      className="w-full bg-[#0A192F] border border-[#233554] rounded px-4 py-3 text-sm text-white focus:outline-none focus:border-[#00C805] transition-all"
+                      className="w-full bg-slate-50 border border-slate-200 rounded px-4 py-3 text-sm text-brand-navy focus:outline-none focus:border-brand-primary transition-all"
                       placeholder="Jane Doe"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-mono text-[#00C805] uppercase tracking-widest mb-2">Ecosystem Role</label>
+                    <label className="block text-[10px] font-mono text-brand-primary uppercase tracking-widest mb-2 font-bold">Ecosystem Role</label>
                     <select
-                      className="w-full bg-[#0A192F] border border-[#233554] rounded px-4 py-3 text-sm text-white focus:outline-none focus:border-[#00C805] transition-all"
+                      className="w-full bg-slate-50 border border-slate-200 rounded px-4 py-3 text-sm text-brand-navy focus:outline-none focus:border-brand-primary transition-all"
                       value={formData.role}
                       onChange={(e) => setFormData({ ...formData, role: e.target.value })}
                     >
@@ -864,36 +864,36 @@ const SubmitReviewModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () =
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono text-[#00C805] uppercase tracking-widest mb-2">Protocol Rating</label>
+                  <label className="block text-[10px] font-mono text-brand-primary uppercase tracking-widest mb-2 font-bold">Protocol Rating</label>
                   <div className="flex space-x-2">
                     {[1, 2, 3, 4, 5].map((star) => (
                       <button
                         key={star}
                         type="button"
                         onClick={() => setRating(star)}
-                        className={`transition-all ${star <= rating ? 'text-[#00C805]' : 'text-[#233554]'}`}
+                        className={`transition-all ${star <= rating ? 'text-brand-primary' : 'text-slate-200'}`}
                       >
-                        <Zap className={`w-8 h-8 ${star <= rating ? 'fill-[#00C805]' : ''}`} />
+                        <Zap className={`w-8 h-8 ${star <= rating ? 'fill-brand-primary' : ''}`} />
                       </button>
                     ))}
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono text-[#00C805] uppercase tracking-widest mb-2">Your Experience</label>
+                  <label className="block text-[10px] font-mono text-brand-primary uppercase tracking-widest mb-2 font-bold">Your Experience</label>
                   <textarea
                     required
                     rows={4}
-                    className="w-full bg-[#0A192F] border border-[#233554] rounded px-4 py-3 text-sm text-white focus:outline-none focus:border-[#00C805] transition-all resize-none"
+                    className="w-full bg-slate-50 border border-slate-200 rounded px-4 py-3 text-sm text-brand-navy focus:outline-none focus:border-brand-primary transition-all resize-none shadow-inner"
                     placeholder="Describe your journey with the Hub's infrastructure..."
                     value={formData.content}
                     onChange={(e) => setFormData({ ...formData, content: e.target.value })}
                   />
                 </div>
 
-                <div className="p-4 bg-[#00C805]/10 rounded border border-[#00C805]/20 flex items-start space-x-3">
-                  <Shield className="w-5 h-5 text-[#00C805] flex-shrink-0 mt-0.5" />
-                  <p className="text-[10px] text-[#8892b0] leading-relaxed">
+                <div className="p-4 bg-brand-primary/5 rounded border border-brand-primary/10 flex items-start space-x-3">
+                  <Shield className="w-5 h-5 text-brand-primary flex-shrink-0 mt-0.5" />
+                  <p className="text-[10px] text-slate-500 leading-relaxed italic">
                     By submitting, you agree to have your review optionally verified against our on-chain ledger and Kickstarter/Indiegogo transaction records.
                   </p>
                 </div>
@@ -901,7 +901,7 @@ const SubmitReviewModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () =
 
               <button
                 type="submit"
-                className="w-full bg-[#00C805] text-[#0A192F] font-bold py-4 rounded text-sm hover:bg-[#00b004] transition-all transform active:scale-95 shadow-lg shadow-[#00C805]/20 uppercase tracking-widest"
+                className="w-full bg-brand-primary text-white font-bold py-4 rounded text-sm hover:bg-blue-400 transition-all transform active:scale-95 shadow-lg shadow-brand-primary/20 uppercase tracking-widest"
               >
                 Transmit Review
               </button>
@@ -956,21 +956,21 @@ const CaseStudiesModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () =>
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#0A192F]/80 backdrop-blur-lg animate-in fade-in duration-300">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-brand-navy/80 backdrop-blur-lg animate-in fade-in duration-300">
       <div className="absolute inset-0 cursor-pointer" onClick={onClose}></div>
-      <div className="relative bg-[#112240] border border-[#00C805]/30 rounded-xl w-full max-w-3xl overflow-hidden animate-in zoom-in-95 duration-300 shadow-2xl flex flex-col max-h-[90vh]">
-        <div className="p-6 border-b border-[#233554] flex justify-between items-center bg-[#0d1b33]">
+      <div className="relative bg-white border border-brand-primary/30 rounded-xl w-full max-w-3xl overflow-hidden animate-in zoom-in-95 duration-300 shadow-2xl flex flex-col max-h-[90vh]">
+        <div className="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50">
           <div className="flex items-center space-x-3">
-            <BarChart3 className="w-5 h-5 text-[#00C805]" />
-            <h3 className="text-xl font-bold text-white uppercase tracking-tight">Success Case Studies</h3>
+            <BarChart3 className="w-5 h-5 text-brand-primary" />
+            <h3 className="text-xl font-bold text-brand-navy uppercase tracking-tight">Success Case Studies</h3>
           </div>
-          <button onClick={onClose} className="text-[#8892b0] hover:text-white transition-colors">
+          <button onClick={onClose} className="text-slate-400 hover:text-brand-navy transition-colors">
             <X className="w-6 h-6" />
           </button>
         </div>
 
-        <div className="p-8 overflow-y-auto custom-scrollbar bg-[#0A192F]/50">
-          <p className="text-[#8892b0] text-sm leading-relaxed mb-8">
+        <div className="p-8 overflow-y-auto custom-scrollbar bg-slate-50/50">
+          <p className="text-slate-500 text-sm leading-relaxed mb-8 font-medium">
             A glimpse into the diverse portfolio of campaigns that have utilized our infrastructure to achieve and exceed their funding goals.
           </p>
 
@@ -981,16 +981,16 @@ const CaseStudiesModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () =>
                 href={study.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group bg-[#0d1b33] border border-[#233554] p-5 rounded-lg hover:border-[#00C805] hover:bg-[#112240] transition-all relative overflow-hidden"
+                className="group bg-white border border-slate-200 p-5 rounded-lg hover:border-brand-primary hover:shadow-xl hover:shadow-brand-primary/5 transition-all relative overflow-hidden"
               >
-                <div className="absolute top-0 right-0 w-24 h-24 bg-[#00C805]/5 blur-2xl group-hover:bg-[#00C805]/10 -z-10 transition-all"></div>
+                <div className="absolute top-0 right-0 w-24 h-24 bg-brand-primary/5 blur-2xl group-hover:bg-brand-primary/10 -z-10 transition-all"></div>
                 <div className="text-3xl mb-4">{study.icon}</div>
-                <h4 className="text-white font-bold mb-2 group-hover:text-[#00C805] transition-colors line-clamp-2">{study.title}</h4>
+                <h4 className="text-brand-navy font-bold mb-2 group-hover:text-brand-primary transition-colors line-clamp-2">{study.title}</h4>
                 <div className="flex items-center justify-between mt-4">
-                  <span className="text-[10px] font-mono text-[#00C805] uppercase tracking-widest bg-[#00C805]/10 px-2 py-1 rounded border border-[#00C805]/20">
+                  <span className="text-[10px] font-mono text-brand-primary uppercase tracking-widest bg-brand-primary/10 px-2 py-1 rounded border border-brand-primary/20 font-bold">
                     {study.platform}
                   </span>
-                  <div className="flex items-center text-xs text-[#8892b0] group-hover:text-white transition-colors">
+                  <div className="flex items-center text-xs text-slate-400 group-hover:text-brand-navy transition-colors font-bold">
                     <span>View Project</span>
                     <ArrowRight className="w-3 h-3 ml-2 transform group-hover:translate-x-1 transition-transform" />
                   </div>
@@ -1076,16 +1076,19 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0A192F] text-[#E6E6E6] font-sans selection:bg-[#00C805] selection:text-[#0A192F]">
+    <div className="min-h-screen bg-brand-ice text-brand-navy font-sans selection:bg-brand-primary selection:text-white">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap');
         .font-heading { font-family: 'Playfair Display', serif; }
         .font-mono-numbers { font-variant-numeric: tabular-nums; }
+        .animate-spin-slow { animation: spin 20s linear infinite; }
+        .animate-spin-reverse-slow { animation: spin 25s linear reverse infinite; }
+        @keyframes spin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
       `}</style>
 
-      <div className="fixed inset-0 bg-[#0A192F] -z-20 overflow-hidden">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-[#00C805]/5 blur-[120px] rounded-full animate-float"></div>
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-[#00C805]/5 blur-[120px] rounded-full animate-float" style={{ animationDelay: '-3s' }}></div>
+      <div className="fixed inset-0 bg-brand-ice -z-20 overflow-hidden">
+        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-brand-primary/10 blur-[120px] rounded-full animate-float"></div>
+        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-brand-lavender/10 blur-[120px] rounded-full animate-float" style={{ animationDelay: '-3s' }}></div>
       </div>
 
       <InvestorListModal
@@ -1153,54 +1156,54 @@ export default function App() {
 
       <AudioPlayer />
       {/* Navigation */}
-      <nav className="fixed w-full z-50 bg-[#0A192F]/90 backdrop-blur-md border-b border-[#233554] transition-all duration-500">
+      <nav className="fixed w-full z-50 bg-brand-navy/95 backdrop-blur-md border-b border-white/10 transition-all duration-500">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
             <div className="flex items-center space-x-3 group cursor-pointer">
               <div className="relative">
-                <div className="absolute inset-0 bg-[#00C805]/20 blur-lg rounded-full group-hover:bg-[#00C805]/40 transition-all"></div>
-                <HubLogo className="h-10 w-10 relative z-10 transform group-hover:scale-110 transition-transform duration-500" />
+                <div className="absolute inset-0 bg-brand-primary/20 blur-lg rounded-full group-hover:bg-brand-primary/40 transition-all"></div>
+                <HubLogo className="h-10 w-10 relative z-10 transform group-hover:scale-110 transition-transform duration-500 text-brand-primary" />
               </div>
               <span className="font-heading font-bold text-xl tracking-tight text-white flex flex-col leading-tight">
-                CROWDFUNDING <span>HUB FOR ALL</span>
+                CROWDFUNDING <span className="text-brand-primary">HUB FOR ALL</span>
               </span>
             </div>
 
             <div className="hidden md:flex items-center space-x-8">
               <button
                 onClick={() => scrollToSection('strategy')}
-                className="text-sm font-medium text-[#8892b0] hover:text-[#00C805] transition-colors relative group"
+                className="text-sm font-medium text-white/70 hover:text-brand-primary transition-colors relative group"
               >
                 The Method
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#00C805] transition-all group-hover:w-full"></span>
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-primary transition-all group-hover:w-full"></span>
               </button>
               <button
                 onClick={() => scrollToSection('database')}
-                className="text-sm font-medium text-[#8892b0] hover:text-[#00C805] transition-colors relative group"
+                className="text-sm font-medium text-white/70 hover:text-brand-primary transition-colors relative group"
               >
                 110K Database
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#00C805] transition-all group-hover:w-full"></span>
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-primary transition-all group-hover:w-full"></span>
               </button>
               <button
                 onClick={() => scrollToSection('guarantee')}
-                className="text-sm font-medium text-[#8892b0] hover:text-[#00C805] transition-colors relative group"
+                className="text-sm font-medium text-white/70 hover:text-brand-primary transition-colors relative group"
               >
                 101% Guarantee
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#00C805] transition-all group-hover:w-full"></span>
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-primary transition-all group-hover:w-full"></span>
               </button>
               <button
                 onClick={() => scrollToSection('about')}
-                className="text-sm font-medium text-[#8892b0] hover:text-[#00C805] transition-colors relative group"
+                className="text-sm font-medium text-white/70 hover:text-brand-primary transition-colors relative group"
               >
                 About Us
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#00C805] transition-all group-hover:w-full"></span>
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-primary transition-all group-hover:w-full"></span>
               </button>
               <button
                 onClick={() => scrollToSection('faq')}
-                className="text-sm font-medium text-[#8892b0] hover:text-[#00C805] transition-colors relative group"
+                className="text-sm font-medium text-white/70 hover:text-brand-primary transition-colors relative group"
               >
                 Trust FAQ
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#00C805] transition-all group-hover:w-full"></span>
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-brand-primary transition-all group-hover:w-full"></span>
               </button>
             </div>
 
@@ -1215,38 +1218,36 @@ export default function App() {
 
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
-        <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-[#112240] to-transparent -z-10 opacity-50"></div>
-
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-8 reveal-obs">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#00C805]/10 border border-[#00C805]/20 animate-glow">
-              <span className="w-2 h-2 rounded-full bg-[#00C805] animate-pulse"></span>
-              <span className="text-[#00C805] text-xs font-mono tracking-widest uppercase">System Status: Active</span>
+            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brand-primary/10 border border-brand-primary/20 animate-glow">
+              <span className="w-2 h-2 rounded-full bg-brand-primary animate-pulse"></span>
+              <span className="text-brand-primary text-xs font-mono tracking-widest uppercase">System Status: Active</span>
             </div>
 
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-heading font-bold leading-tight text-white">
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-heading font-bold leading-tight text-brand-navy">
               The Standard <br />
-              of <span className="text-[#00C805]">Certainty.</span>
+              of <span className="text-brand-primary">Certainty.</span>
             </h1>
 
-            <p className="text-xl text-[#8892b0] max-w-lg leading-relaxed">
+            <p className="text-xl text-slate-600 max-w-lg leading-relaxed">
               We don’t just "run ads." We activate an elite ecosystem. Plug your project into our proprietary network of 110,000+ Vetted Investors.
             </p>
 
-            <div className="bg-[#112240] border border-[#233554] p-4 rounded max-w-md">
+            <div className="bg-white border border-slate-200 p-4 rounded max-w-md shadow-sm">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[#00C805] font-mono text-xs uppercase">Live Metrics</span>
-                <span className="text-[#8892b0] text-xs">Updated 2m ago</span>
+                <span className="text-brand-primary font-mono text-xs uppercase">Live Metrics</span>
+                <span className="text-slate-400 text-xs">Updated 2m ago</span>
               </div>
               <div className="flex items-center justify-between">
                 <div>
-                  <div className="text-2xl font-bold text-white font-mono-numbers">101%</div>
-                  <div className="text-xs text-[#8892b0]">Refund Guarantee</div>
+                  <div className="text-2xl font-bold text-brand-navy font-mono-numbers">101%</div>
+                  <div className="text-xs text-slate-500">Refund Guarantee</div>
                 </div>
-                <div className="h-8 w-px bg-[#233554]"></div>
+                <div className="h-8 w-px bg-slate-200"></div>
                 <div>
-                  <div className="text-2xl font-bold text-white font-mono-numbers">110,482</div>
-                  <div className="text-xs text-[#8892b0]">Active Investors</div>
+                  <div className="text-2xl font-bold text-brand-navy font-mono-numbers">110,482</div>
+                  <div className="text-xs text-slate-500">Active Investors</div>
                 </div>
               </div>
             </div>
@@ -1254,14 +1255,14 @@ export default function App() {
             <div className="flex flex-col sm:flex-row gap-4">
               <button
                 onClick={() => setIsSurveyModalOpen(true)}
-                className="px-8 py-4 bg-[#00C805] text-[#0A192F] font-bold text-lg hover:bg-[#00b004] transition-all flex items-center justify-center space-x-2"
+                className="px-8 py-4 bg-brand-primary text-white font-bold text-lg hover:bg-blue-400 transition-all flex items-center justify-center space-x-2 shadow-lg shadow-brand-primary/20"
               >
                 <span>Begin Qualification Survey</span>
                 <ArrowRight className="w-5 h-5" />
               </button>
               <button
                 onClick={() => setIsCaseStudiesModalOpen(true)}
-                className="px-8 py-4 border border-[#8892b0] text-[#E6E6E6] font-medium hover:border-[#E6E6E6] transition-all"
+                className="px-8 py-4 border border-brand-navy/20 text-brand-navy font-medium hover:border-brand-navy transition-all"
               >
                 View Case Studies
               </button>
@@ -1319,14 +1320,14 @@ export default function App() {
       </div>
 
       {/* The 110K Database Section */}
-      <section id="database" className="py-24 bg-[#0A192F] relative overflow-hidden">
+      <section id="database" className="py-24 bg-brand-ice relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-12 md:flex md:items-start md:justify-between space-y-8 md:space-y-0 reveal-obs">
             <div className="max-w-2xl">
-              <h2 className="text-3xl md:text-4xl font-heading font-bold text-white mb-4">
-                Data-Backed <span className="text-[#00C805]">Infrastructure</span>
+              <h2 className="text-3xl md:text-4xl font-heading font-bold text-brand-navy mb-4">
+                Data-Backed <span className="text-brand-primary">Infrastructure</span>
               </h2>
-              <p className="text-[#8892b0] text-lg">
+              <p className="text-slate-600 text-lg">
                 We don't guess. We deploy. This is a live view of the campaigns powered by our specific audience segments.
               </p>
             </div>
@@ -1392,77 +1393,69 @@ export default function App() {
       </section>
 
       {/* Omni-Channel Strategy */}
-      <section id="method" className="py-24 bg-[#0d1b33] relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="method" className="py-24 bg-brand-navy relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-16 reveal-obs">
             <h2 className="text-3xl md:text-4xl font-heading font-bold text-white mb-6">
               The "Fractured Strategy" <br />
-              <span className="text-[#00C805]">Omni-Channel Strike</span>
+              <span className="text-brand-primary">Omni-Channel Strike</span>
             </h2>
-            <p className="text-[#8892b0]">
+            <p className="text-white/70">
               Your launch isn't just a post; it's a coordinated event. We fracture your narrative across platforms to capture attention where it lives.
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {/* Deep-Dive Card */}
-            <div className="bg-[#112240] p-6 rounded-lg border border-[#233554] hover:border-[#00C805] transition-all duration-300 flex flex-col h-full reveal-obs shadow-xl hover:shadow-[#00C805]/5">
+            <div className="bg-white/5 backdrop-blur-sm p-6 rounded-lg border border-white/10 hover:border-brand-primary transition-all duration-300 flex flex-col h-full reveal-obs shadow-xl hover:shadow-brand-primary/5">
               <Youtube className="w-10 h-10 text-red-500 mb-6" />
               <h3 className="text-xl font-bold text-white mb-2">Deep-Dive Video</h3>
-              <p className="text-[#8892b0] text-sm leading-relaxed mb-6">Long-form unboxings via our partner creator network. We build the logic for the purchase.</p>
+              <p className="text-white/60 text-sm leading-relaxed mb-6">Long-form unboxings via our partner creator network. We build the logic for the purchase.</p>
               <div className="mt-auto space-y-3">
-                <a href="https://www.youtube.com/crowdcrux" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-3 bg-[#0A192F] rounded border border-[#233554] hover:border-[#00C805] group/link transition-all">
-                  <span className="text-xs font-bold text-[#E6E6E6]">Salvador Briggman</span>
-                  <div className="flex items-center space-x-1 px-2 py-0.5 bg-[#00C805]/10 rounded-full border border-[#00C805]/20">
-                    <CheckCircle className="w-3 h-3 text-[#00C805]" />
-                    <span className="text-[10px] text-[#00C805] font-bold uppercase tracking-tighter">Certified</span>
+                <a href="https://www.youtube.com/crowdcrux" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-3 bg-brand-navy rounded border border-white/10 hover:border-brand-primary group/link transition-all">
+                  <span className="text-xs font-bold text-white">Salvador Briggman</span>
+                  <div className="flex items-center space-x-1 px-2 py-0.5 bg-brand-primary/10 rounded-full border border-brand-primary/20">
+                    <CheckCircle className="w-3 h-3 text-brand-primary" />
+                    <span className="text-[10px] text-brand-primary font-bold uppercase tracking-tighter">Certified</span>
                   </div>
                 </a>
               </div>
             </div>
             {/* Innovation Alerts Card */}
-            <div className="bg-[#112240] p-6 rounded-lg border border-[#233554] hover:border-[#00C805] transition-all duration-300 flex flex-col h-full">
+            <div className="bg-white/5 backdrop-blur-sm p-6 rounded-lg border border-white/10 hover:border-brand-primary transition-all duration-300 flex flex-col h-full">
               <Twitter className="w-10 h-10 text-blue-400 mb-6" />
               <h3 className="text-xl font-bold text-white mb-2">Innovation Alerts</h3>
-              <p className="text-[#8892b0] text-sm leading-relaxed mb-6">High-velocity X threads breaking down your tech specs for the early adopter crowd.</p>
+              <p className="text-white/60 text-sm leading-relaxed mb-6">High-velocity X threads breaking down your tech specs for the early adopter crowd.</p>
               <div className="mt-auto space-y-3">
-                <a href="https://x.com/crowdfunderuk" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-3 bg-[#0A192F] rounded border border-[#233554] hover:border-[#00C805] group/link transition-all">
-                  <span className="text-xs font-bold text-[#E6E6E6]">@crowdfunderuk</span>
-                  <div className="flex items-center space-x-1 px-2 py-0.5 bg-[#00C805]/10 rounded-full border border-[#00C805]/20">
-                    <CheckCircle className="w-3 h-3 text-[#00C805]" />
-                    <span className="text-[10px] text-[#00C805] font-bold uppercase tracking-tighter">Certified</span>
-                  </div>
-                </a>
-
-                <a href="https://x.com/crowdfundinghub" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-3 bg-[#0A192F] rounded border border-[#233554] hover:border-[#00C805] group/link transition-all">
-                  <span className="text-xs font-bold text-[#E6E6E6]">@crowdfundinghub</span>
-                  <div className="flex items-center space-x-1 px-2 py-0.5 bg-[#00C805]/10 rounded-full border border-[#00C805]/20">
-                    <CheckCircle className="w-3 h-3 text-[#00C805]" />
-                    <span className="text-[10px] text-[#00C805] font-bold uppercase tracking-tighter">Certified</span>
+                <a href="https://x.com/crowdfunderuk" target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-3 bg-brand-navy rounded border border-white/10 hover:border-brand-primary group/link transition-all">
+                  <span className="text-xs font-bold text-white">@crowdfunderuk</span>
+                  <div className="flex items-center space-x-1 px-2 py-0.5 bg-brand-primary/10 rounded-full border border-brand-primary/20">
+                    <CheckCircle className="w-3 h-3 text-brand-primary" />
+                    <span className="text-[10px] text-brand-primary font-bold uppercase tracking-tighter">Certified</span>
                   </div>
                 </a>
               </div>
             </div>
             {/* Virtual Lifestyle Card */}
-            <div className="bg-[#112240] p-6 rounded-lg border border-[#233554] hover:border-[#00C805] transition-all duration-300 flex flex-col h-full">
+            <div className="bg-white/5 backdrop-blur-sm p-6 rounded-lg border border-white/10 hover:border-brand-primary transition-all duration-300 flex flex-col h-full">
               <Instagram className="w-10 h-10 text-pink-500 mb-6" />
               <h3 className="text-xl font-bold text-white mb-2">Visual Lifestyle</h3>
-              <p className="text-[#8892b0] text-sm leading-relaxed mb-6">Aesthetic galleries and Reels that create FOMO and brand desire.</p>
+              <p className="text-white/60 text-sm leading-relaxed mb-6">Aesthetic galleries and Reels that create FOMO and brand desire.</p>
             </div>
 
             {/* The Investors Lists Card */}
             <div
               onClick={() => setIsInvestorModalOpen(true)}
-              className="bg-[#112240] p-6 rounded-lg border border-[#233554] hover:border-[#00C805] transition-all duration-300 flex flex-col h-full cursor-pointer group/card"
+              className="bg-white/10 backdrop-blur-md p-6 rounded-lg border border-brand-primary/30 hover:border-brand-primary transition-all duration-300 flex flex-col h-full cursor-pointer group/card shadow-2xl shadow-brand-primary/10"
               role="button"
               tabIndex={0}
               onKeyDown={(e) => e.key === 'Enter' && setIsInvestorModalOpen(true)}
             >
-              <Mail className="w-10 h-10 text-[#00C805] mb-6" />
-              <h3 className="text-xl font-bold text-white mb-2 group-hover/card:text-[#00C805] transition-colors">THE INVESTORS LISTS</h3>
-              <p className="text-[#8892b0] text-sm leading-relaxed mb-6">Direct inbox access to the backers of Phazon, Luno, and Basics Wallet.</p>
+              <Mail className="w-10 h-10 text-brand-primary mb-6" />
+              <h3 className="text-xl font-bold text-white mb-2 group-hover/card:text-brand-primary transition-colors">THE INVESTORS LISTS</h3>
+              <p className="text-white/80 text-sm leading-relaxed mb-6">Direct inbox access to the backers of Phazon, Luno, and Basics Wallet.</p>
               <div className="mt-auto">
-                <div className="inline-flex px-3 py-1 bg-[#00C805]/10 border border-[#00C805]/20 rounded text-[10px] font-bold text-[#00C805] opacity-0 group-hover/card:opacity-100 transition-all transform translate-y-2 group-hover/card:translate-y-0">
+                <div className="inline-flex px-3 py-1 bg-brand-primary text-brand-navy rounded text-[10px] font-bold uppercase tracking-widest opacity-0 group-hover/card:opacity-100 transition-all transform translate-y-2 group-hover/card:translate-y-0">
                   VIEW FULL LIST
                 </div>
               </div>
@@ -1511,7 +1504,7 @@ export default function App() {
                       ) : (
                         <button
                           onClick={handleActivateGuarantee}
-                          className="w-full bg-[#00C805] text-[#0A192F] font-bold py-3 rounded text-sm hover:bg-[#00b004] transition-all transform active:scale-95 flex items-center justify-center space-x-2 shadow-lg shadow-[#00C805]/20 group/btn"
+                          className="w-full bg-brand-primary text-white font-bold py-3 rounded text-sm hover:bg-blue-400 transition-all transform active:scale-95 flex items-center justify-center space-x-2 shadow-lg shadow-brand-primary/20 group/btn"
                         >
                           <span>Activate Automatic Refund Protocol</span>
                           <Shield className="w-4 h-4 group-hover:scale-110 transition-transform" />
@@ -1553,76 +1546,76 @@ export default function App() {
         </div>
       </section>
       {/* Verification & Reviews Section */}
-      <section id="reviews" className="py-24 bg-[#0A192F] relative overflow-hidden">
+      <section id="reviews" className="py-24 bg-brand-ice relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16 reveal-obs">
-            <h2 className="text-sm font-mono text-[#00C805] uppercase tracking-[0.3em] mb-4">Ecosystem Feedback</h2>
-            <h3 className="text-3xl md:text-5xl font-heading font-bold text-white mb-6">
-              Voices of <span className="text-[#00C805]">Innovation</span>
+            <h2 className="text-sm font-mono text-brand-primary uppercase tracking-[0.3em] mb-4 font-bold">Ecosystem Feedback</h2>
+            <h3 className="text-3xl md:text-5xl font-heading font-bold text-brand-navy mb-6">
+              Voices of <span className="text-brand-primary">Innovation</span>
             </h3>
-            <p className="text-[#8892b0] max-w-2xl mx-auto">
+            <p className="text-slate-500 max-w-2xl mx-auto font-medium">
               Our infrastructure is built on successful partnerships. Hear from the three pillars of our ecosystem.
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 mb-12">
             {/* Creator Review */}
-            <div className="bg-[#112240] p-8 rounded-xl border border-[#233554] hover:border-[#00C805]/50 transition-all reveal-obs">
+            <div className="bg-white p-8 rounded-xl border border-slate-200 hover:border-brand-primary/50 transition-all reveal-obs shadow-sm">
               <div className="flex items-center space-x-1 mb-4">
-                {[...Array(5)].map((_, i) => <Zap key={i} className="w-4 h-4 text-[#00C805] fill-[#00C805]" />)}
+                {[...Array(5)].map((_, i) => <Zap key={i} className="w-4 h-4 text-brand-primary fill-brand-primary" />)}
               </div>
-              <p className="text-[#E6E6E6] text-lg italic mb-8 leading-relaxed">
+              <p className="text-slate-700 text-lg italic mb-8 leading-relaxed">
                 "We were nervous about the marketing spend until we activated the 101% Protocol. It changed our internal culture—knowing the Hub had skin in the game allowed us to focus entirely on production."
               </p>
               <div className="flex items-center space-x-4">
-                <div className="w-10 h-10 rounded bg-[#00C805]/20 flex items-center justify-center font-bold text-[#00C805]">ML</div>
+                <div className="w-10 h-10 rounded bg-brand-primary/10 flex items-center justify-center font-bold text-brand-primary">ML</div>
                 <div>
-                  <div className="text-white font-bold text-sm">Marcus L.</div>
-                  <div className="text-[10px] text-[#8892b0] uppercase tracking-wider">CREATOR: PHAZON EARBUDS</div>
+                  <div className="text-brand-navy font-bold text-sm">Marcus L.</div>
+                  <div className="text-[10px] text-slate-500 uppercase tracking-wider font-bold">CREATOR: PHAZON EARBUDS</div>
                 </div>
               </div>
             </div>
 
             {/* Investor Review */}
-            <div className="bg-[#112240] p-8 rounded-xl border border-[#233554] hover:border-[#00C805]/50 transition-all reveal-obs delay-100">
+            <div className="bg-white p-8 rounded-xl border border-slate-200 hover:border-brand-primary/50 transition-all reveal-obs delay-100 shadow-sm">
               <div className="flex items-center space-x-1 mb-4">
-                {[...Array(5)].map((_, i) => <Zap key={i} className="w-4 h-4 text-[#00C805] fill-[#00C805]" />)}
+                {[...Array(5)].map((_, i) => <Zap key={i} className="w-4 h-4 text-brand-primary fill-brand-primary" />)}
               </div>
-              <p className="text-[#E6E6E6] text-lg italic mb-8 leading-relaxed">
+              <p className="text-slate-700 text-lg italic mb-8 leading-relaxed">
                 "The verified deal flow is unlike any other platform. I'm not looking at pitch decks; I'm looking at data-backed innovation that the Hub has already qualified. It's my primary source for Series A pipeline."
               </p>
               <div className="flex items-center space-x-4">
-                <div className="w-10 h-10 rounded bg-[#00C805]/20 flex items-center justify-center font-bold text-[#00C805]">SR</div>
+                <div className="w-10 h-10 rounded bg-brand-primary/10 flex items-center justify-center font-bold text-brand-primary">SR</div>
                 <div>
-                  <div className="text-white font-bold text-sm">Sarah R.</div>
-                  <div className="text-[10px] text-[#8892b0] uppercase tracking-wider">VERIFIED INVESTOR (ID: #4829)</div>
+                  <div className="text-brand-navy font-bold text-sm">Sarah R.</div>
+                  <div className="text-[10px] text-slate-500 uppercase tracking-wider font-bold">VERIFIED INVESTOR (ID: #4829)</div>
                 </div>
               </div>
             </div>
 
             {/* Partner/Visitor Review */}
-            <div className="bg-[#112240] p-8 rounded-xl border border-[#233554] hover:border-[#00C805]/50 transition-all reveal-obs delay-200">
+            <div className="bg-white p-8 rounded-xl border border-slate-200 hover:border-brand-primary/50 transition-all reveal-obs delay-200 shadow-sm">
               <div className="flex items-center space-x-1 mb-4">
-                {[...Array(5)].map((_, i) => <Zap key={i} className="w-4 h-4 text-[#00C805] fill-[#00C805]" />)}
+                {[...Array(5)].map((_, i) => <Zap key={i} className="w-4 h-4 text-brand-primary fill-brand-primary" />)}
               </div>
-              <p className="text-[#E6E6E6] text-lg italic mb-8 leading-relaxed">
+              <p className="text-slate-700 text-lg italic mb-8 leading-relaxed">
                 "Crowdfunding Hub for All isn't just an agency; it's a transparency layer. The Escrow protocols and real-time ledger access should be the industry standard for all crowdfunding."
               </p>
               <div className="flex items-center space-x-4">
-                <div className="w-10 h-10 rounded bg-[#00C805]/20 flex items-center justify-center font-bold text-[#00C805]">JT</div>
+                <div className="w-10 h-10 rounded bg-brand-primary/10 flex items-center justify-center font-bold text-brand-primary">JT</div>
                 <div>
-                  <div className="text-white font-bold text-sm">James T.</div>
-                  <div className="text-[10px] text-[#8892b0] uppercase tracking-wider">ECOSYSTEM PARTNER</div>
+                  <div className="text-brand-navy font-bold text-sm">James T.</div>
+                  <div className="text-[10px] text-slate-500 uppercase tracking-wider font-bold">ECOSYSTEM PARTNER</div>
                 </div>
               </div>
             </div>
           </div>
           <div className="mt-16 flex flex-col items-center">
-            <div className="p-1 rounded-full bg-gradient-to-r from-transparent via-[#00C805]/30 to-transparent w-full max-w-md mb-8"></div>
-            <p className="text-[#8892b0] text-sm mb-6 font-mono tracking-widest uppercase">Zero Negative Protocols Reported in 24 Months</p>
+            <div className="p-1 rounded-full bg-gradient-to-r from-transparent via-brand-primary/30 to-transparent w-full max-w-md mb-8"></div>
+            <p className="text-slate-500 text-sm mb-6 font-mono tracking-widest uppercase">Zero Negative Protocols Reported in 24 Months</p>
             <button
               onClick={() => setIsReviewFormOpen(true)}
-              className="px-10 py-4 bg-[#0A192F] text-[#E6E6E6] border border-[#233554] font-bold text-xs uppercase tracking-[0.2em] hover:border-[#00C805] hover:text-[#00C805] transition-all group flex items-center space-x-3"
+              className="px-10 py-4 bg-white text-brand-navy border border-slate-200 font-bold text-xs uppercase tracking-[0.2em] hover:border-brand-primary hover:text-brand-primary transition-all group flex items-center space-x-3 shadow-sm"
             >
               <span>Verify & Share Your Experience</span>
               <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
@@ -1632,14 +1625,14 @@ export default function App() {
       </section>
 
       {/* About Us Section */}
-      <section id="about" className="py-24 bg-[#0d1b33] border-t border-[#233554] relative overflow-hidden">
+      <section id="about" className="py-24 bg-brand-navy text-white relative overflow-hidden">
         {/* Abstract Background Visualization */}
         <div className="absolute top-0 right-0 w-1/2 h-full opacity-10 pointer-events-none">
           <svg viewBox="0 0 400 400" className="w-full h-full">
             <defs>
               <radialGradient id="mapGradient" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
-                <stop offset="0%" stopColor="#00C805" stopOpacity="0.4" />
-                <stop offset="100%" stopColor="#00C805" stopOpacity="0" />
+                <stop offset="0%" stopColor="#78BBFF" stopOpacity="0.4" />
+                <stop offset="100%" stopColor="#78BBFF" stopOpacity="0" />
               </radialGradient>
             </defs>
             {/* Simulated Heatmap Points */}
@@ -1649,14 +1642,14 @@ export default function App() {
                 cx={Math.random() * 400}
                 cy={Math.random() * 400}
                 r={Math.random() * 4 + 1}
-                fill="#00C805"
+                fill="#78BBFF"
                 className="animate-pulse"
                 style={{ animationDelay: `${Math.random() * 5}s` }}
               />
             ))}
             <path
               d="M50 200 Q 100 150 200 200 T 350 200"
-              stroke="#00C805"
+              stroke="#78BBFF"
               strokeWidth="0.5"
               fill="none"
               strokeDasharray="5,5"
@@ -1669,15 +1662,15 @@ export default function App() {
           <div className="grid lg:grid-cols-2 gap-16 items-start">
             <div className="space-y-8 reveal-obs">
               <div>
-                <h2 className="text-sm font-mono text-[#00C805] uppercase tracking-[0.3em] mb-4">Our Origin</h2>
+                <h2 className="text-sm font-mono text-brand-primary uppercase tracking-[0.3em] mb-4">Our Origin</h2>
                 <h3 className="text-4xl md:text-5xl font-heading font-bold text-white leading-tight">
                   The Science of <br />
-                  <span className="text-[#00C805]">Certainty.</span>
+                  <span className="text-brand-primary">Certainty.</span>
                 </h3>
               </div>
 
-              <div className="space-y-6 text-[#8892b0] leading-relaxed">
-                <div className="bg-[#112240] p-6 rounded border-l-2 border-[#00C805]/50">
+              <div className="space-y-6 text-white/70 leading-relaxed">
+                <div className="bg-white/5 backdrop-blur-md p-6 rounded border-l-2 border-brand-primary/50">
                   <h4 className="text-white font-bold mb-2">The Problem with "Hope-Based" Marketing</h4>
                   <p>
                     Most crowdfunding agencies operate on "hope." They hope the algorithm is in a good mood. They hope your creative resonates.
@@ -1692,24 +1685,24 @@ export default function App() {
 
                 <div>
                   <h4 className="text-white font-bold mb-4 flex items-center">
-                    <Users className="w-5 h-5 mr-3 text-[#00C805]" />
+                    <Users className="w-5 h-5 mr-3 text-brand-primary" />
                     How We Built the 100K Investor Community
                   </h4>
                   <div className="space-y-4">
                     <div className="flex items-start">
-                      <div className="w-1.5 h-1.5 rounded-full bg-[#00C805] mt-2 mr-3 flex-shrink-0" />
+                      <div className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-2 mr-3 flex-shrink-0" />
                       <div>
                         <span className="text-white font-medium">Vetted History:</span> Every member of our community has backed at least three projects in the last 24 months.
                       </div>
                     </div>
                     <div className="flex items-start">
-                      <div className="w-1.5 h-1.5 rounded-full bg-[#00C805] mt-2 mr-3 flex-shrink-0" />
+                      <div className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-2 mr-3 flex-shrink-0" />
                       <div>
                         <span className="text-white font-medium">Diversified Interests:</span> Our database is segmented by category, from high-tech hardware to premium tabletop gaming.
                       </div>
                     </div>
                     <div className="flex items-start">
-                      <div className="w-1.5 h-1.5 rounded-full bg-[#00C805] mt-2 mr-3 flex-shrink-0" />
+                      <div className="w-1.5 h-1.5 rounded-full bg-brand-primary mt-2 mr-3 flex-shrink-0" />
                       <div>
                         <span className="text-white font-medium">Direct Access:</span> We introduce your project to a warm room of people who have a documented history of supporting innovation.
                       </div>
@@ -1720,7 +1713,7 @@ export default function App() {
             </div>
 
             <div className="space-y-12 reveal-obs delay-200">
-              <div className="space-y-6 text-[#8892b0]">
+              <div className="space-y-6 text-white/70">
                 <div>
                   <h4 className="text-white font-bold mb-2">The Birth of the "101% Guarantee"</h4>
                   <p className="mb-4">
@@ -1734,13 +1727,13 @@ export default function App() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="p-4 bg-[#112240] rounded border border-[#233554]">
+                  <div className="p-4 bg-white/5 rounded border border-white/10">
                     <div className="text-2xl font-bold text-white mb-1">Zero-Risk</div>
-                    <div className="text-xs uppercase tracking-wider text-[#00C805]">Innovation Goal</div>
+                    <div className="text-xs uppercase tracking-wider text-brand-primary">Innovation Goal</div>
                   </div>
-                  <div className="p-4 bg-[#112240] rounded border border-[#233554]">
+                  <div className="p-4 bg-white/5 rounded border border-white/10">
                     <div className="text-2xl font-bold text-white mb-1">Day 1</div>
-                    <div className="text-xs uppercase tracking-wider text-[#00C805]">Funding Target</div>
+                    <div className="text-xs uppercase tracking-wider text-brand-primary">Funding Target</div>
                   </div>
                 </div>
 
@@ -1753,9 +1746,9 @@ export default function App() {
                 </div>
 
                 {/* Founder's Note */}
-                <div className="bg-gradient-to-br from-[#112240] to-[#0A192F] p-8 rounded-xl border border-[#00C805]/20 shadow-2xl relative mt-8">
-                  <div className="absolute -top-4 -left-4 w-12 h-12 bg-[#00C805] items-center justify-center flex rounded-lg">
-                    <Mail className="w-6 h-6 text-[#0A192F]" />
+                <div className="bg-white/5 backdrop-blur-lg p-8 rounded-xl border border-brand-primary/20 shadow-2xl relative mt-8">
+                  <div className="absolute -top-4 -left-4 w-12 h-12 bg-brand-primary items-center justify-center flex rounded-lg">
+                    <Mail className="w-6 h-6 text-brand-navy" />
                   </div>
                   <h4 className="text-xl font-heading font-bold text-white mb-4 italic">A Founder's Note</h4>
                   <p className="text-sm italic leading-relaxed mb-6">
@@ -1764,14 +1757,14 @@ export default function App() {
                     certainty we demand of ourselves."
                   </p>
                   <div className="flex items-center space-x-4">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-[#00C805] to-[#00b004] p-0.5">
-                      <div className="w-full h-full rounded-full bg-[#0d1b33] flex items-center justify-center">
-                        <Users className="w-6 h-6 text-[#00C805]" />
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-brand-primary to-blue-400 p-0.5">
+                      <div className="w-full h-full rounded-full bg-brand-navy flex items-center justify-center">
+                        <Users className="w-6 h-6 text-brand-primary" />
                       </div>
                     </div>
                     <div>
                       <div className="text-white font-bold font-mono text-sm tracking-wide">SAMUEL ABLAZE</div>
-                      <div className="text-[10px] text-[#00C805] font-bold uppercase tracking-widest">FOUNDER & CEO</div>
+                      <div className="text-[10px] text-brand-primary font-bold uppercase tracking-widest">FOUNDER & CEO</div>
                     </div>
                   </div>
                 </div>
@@ -1782,14 +1775,14 @@ export default function App() {
       </section>
 
       {/* Trust & Transparency FAQ Section */}
-      <section id="faq" className="py-24 bg-[#0A192F] relative overflow-hidden">
+      <section id="faq" className="py-24 bg-brand-ice relative overflow-hidden">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16 reveal-obs">
-            <h2 className="text-sm font-mono text-[#00C805] uppercase tracking-[0.3em] mb-4">Verification Layer</h2>
-            <h3 className="text-3xl md:text-4xl font-heading font-bold text-white mb-6">
-              Trust & <span className="text-[#00C805]">Transparency</span> FAQ
+            <h2 className="text-sm font-mono text-brand-primary uppercase tracking-[0.3em] mb-4 font-bold">Verification Layer</h2>
+            <h3 className="text-3xl md:text-4xl font-heading font-bold text-brand-navy mb-6">
+              Trust & <span className="text-brand-primary">Transparency</span> FAQ
             </h3>
-            <p className="text-[#8892b0] max-w-2xl mx-auto">
+            <p className="text-slate-500 max-w-2xl mx-auto font-medium">
               We understand the skepticism. Traditional agencies don't offer guarantees because they don't own the infrastructure. We do.
             </p>
           </div>
@@ -1817,12 +1810,12 @@ export default function App() {
             />
           </div>
 
-          <div className="mt-16 p-8 bg-[#112240] rounded-lg border border-[#00C805]/20 text-center reveal-obs">
-            <h4 className="text-white font-bold mb-2">Still Skeptical?</h4>
-            <p className="text-sm text-[#8892b0] mb-6">Request a live demo of our Investor List segmentation and historical ROI data.</p>
+          <div className="mt-16 p-8 bg-white rounded-lg border border-slate-200 text-center reveal-obs shadow-lg shadow-brand-primary/5">
+            <h4 className="text-brand-navy font-bold mb-2">Still Skeptical?</h4>
+            <p className="text-sm text-slate-500 mb-6 italic">Request a live demo of our Investor List segmentation and historical ROI data.</p>
             <button
               onClick={() => setIsPartnerModalOpen(true)}
-              className="px-8 py-3 bg-[#0A192F] text-[#00C805] border border-[#00C805] font-bold text-xs uppercase tracking-widest hover:bg-[#00C805] hover:text-[#0A192F] transition-all"
+              className="px-8 py-3 bg-brand-navy text-white font-bold text-xs uppercase tracking-widest hover:bg-brand-primary transition-all shadow-lg shadow-brand-navy/10"
             >
               Request Infrastructure Audit
             </button>
@@ -1841,23 +1834,23 @@ export default function App() {
       />
 
       {/* Footer */}
-      <footer className="bg-[#050c18] border-t border-[#233554] pt-16 pb-8">
+      <footer className="bg-brand-navy border-t border-white/10 pt-16 pb-8 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-4 gap-12 mb-12">
             <div className="col-span-1 md:col-span-2">
               <div className="flex items-center space-x-3 mb-6 group cursor-pointer w-fit">
-                <HubLogo className="h-8 w-8 text-[#00C805]" />
+                <HubLogo className="h-8 w-8 text-brand-primary" />
                 <span className="font-heading font-bold text-xl text-white flex flex-col leading-tight">
-                  CROWDFUNDING <span>HUB FOR ALL</span>
+                  CROWDFUNDING <span className="text-brand-primary">HUB FOR ALL</span>
                 </span>
               </div>
-              <p className="text-[#8892b0] max-w-sm">
+              <p className="text-white/60 max-w-sm">
                 The industry's first performance-guaranteed ecosystem. Powered by data, driven by results.
               </p>
               <div className="mt-8">
                 <button
                   onClick={() => scrollToSection('about')}
-                  className="text-xs font-bold text-[#00C805] uppercase tracking-widest border-b border-[#00C805]/30 hover:border-[#00C805] transition-all"
+                  className="text-xs font-bold text-brand-primary uppercase tracking-widest border-b border-brand-primary/30 hover:border-brand-primary transition-all"
                 >
                   LEARN OUR HISTORY
                 </button>
@@ -1866,20 +1859,20 @@ export default function App() {
 
             <div>
               <h4 className="text-white font-bold mb-4">Ecosystem</h4>
-              <ul className="space-y-2 text-[#8892b0] text-sm">
+              <ul className="space-y-2 text-white/50 text-sm font-medium">
                 <li>
                   <button
                     onClick={() => setIsPartnerModalOpen(true)}
-                    className="hover:text-[#00C805] transition-colors cursor-pointer"
+                    className="hover:text-brand-primary transition-colors cursor-pointer"
                   >
                     Apply as Partner
                   </button>
                 </li>
-                <li><a href="#" className="hover:text-[#00C805]">Creator Portal</a></li>
+                <li><a href="#" className="hover:text-brand-primary transition-colors">Creator Portal</a></li>
                 <li>
                   <button
                     onClick={() => setIsNewsletterModalOpen(true)}
-                    className="hover:text-[#00C805] transition-colors cursor-pointer"
+                    className="hover:text-brand-primary transition-colors cursor-pointer"
                   >
                     Investor Newsletter
                   </button>
@@ -1889,11 +1882,11 @@ export default function App() {
 
             <div>
               <h4 className="text-white font-bold mb-4">Legal</h4>
-              <ul className="space-y-2 text-[#8892b0] text-sm">
+              <ul className="space-y-2 text-white/50 text-sm font-medium">
                 <li>
                   <button
                     onClick={() => setIsGuaranteeModalOpen(true)}
-                    className="hover:text-[#00C805] transition-colors cursor-pointer text-left"
+                    className="hover:text-brand-primary transition-colors cursor-pointer text-left"
                   >
                     101% Guarantee Terms
                   </button>
@@ -1901,7 +1894,7 @@ export default function App() {
                 <li>
                   <button
                     onClick={() => setIsEscrowModalOpen(true)}
-                    className="hover:text-[#00C805] transition-colors cursor-pointer"
+                    className="hover:text-brand-primary transition-colors cursor-pointer text-left"
                   >
                     Escrow Details
                   </button>
@@ -1909,7 +1902,7 @@ export default function App() {
                 <li>
                   <button
                     onClick={() => setIsPrivacyModalOpen(true)}
-                    className="hover:text-[#00C805] transition-colors cursor-pointer"
+                    className="hover:text-brand-primary transition-colors cursor-pointer text-left"
                   >
                     Privacy Policy
                   </button>
@@ -1918,11 +1911,10 @@ export default function App() {
             </div>
           </div>
 
-          <div className="border-t border-[#233554] pt-8 flex flex-col md:flex-row justify-between items-center">
-            <div className="text-[#8892b0] text-sm mb-4 md:mb-0">
+          <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center">
+            <div className="text-white/40 text-sm mb-4 md:mb-0">
               © 2026 Crowdfunding Hub for All. All rights reserved.
             </div>
-
           </div>
         </div>
       </footer>
